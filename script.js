@@ -1,8 +1,35 @@
-//complete this code
-class Rectangle {}
+class Rectangle {
+  #width;
+  #height;
 
-class Square extends Animal {}
+  constructor(width, height) {
+    this.#width = width;
+    this.#height = height;
+  }
 
-// Do not change the code below this line
+  get width() {
+    return this.#width;
+  }
+
+  get height() {
+    return this.#height;
+  }
+
+  getArea() {
+    return this.width * this.height;
+  }
+}
+
+class Square extends Rectangle {
+  constructor(side) {
+    super(side, side);
+  }
+
+  getPerimeter() {
+    return 4 * this.width;
+  }
+}
+
+// Needed for the Cypress tests (win.Rectangle / win.Square)
 window.Rectangle = Rectangle;
 window.Square = Square;
